@@ -1,0 +1,15 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+model:
+  irreps_edge_attr: 1x0e + 1x1o + 1x2e + 1x3o
+  irreps_hidden: 32x0e + 32x1o + 32x2e + 32x3o
+
+trainer:
+  wandb:
+    wandb_mode: online
+    project_name: "ABTesting"
+    wandb_run_name: "more_L"

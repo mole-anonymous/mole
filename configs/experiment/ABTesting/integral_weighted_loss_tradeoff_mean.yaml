@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+
+trainer:
+  loss_type: integral_weighted
+  integral_weight_mode: "tradeoff"
+  integral_weight: 0.5
+  contraction: "mean"
+  wandb:
+    project_name: "ABTesting"
+    wandb_run_name: "integral_weighted_loss_tradeoff_mean"
+
+  

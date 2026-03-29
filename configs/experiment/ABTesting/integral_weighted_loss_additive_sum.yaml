@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+
+trainer:
+  loss_type: integral_weighted
+  integral_weight_mode: "additive"
+  integral_weight: 15.0
+  contraction: "sum"
+  wandb:
+    project_name: "ABTesting"
+    wandb_run_name: "integral_weighted_loss_additive_sum"
+
+  

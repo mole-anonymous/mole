@@ -1,0 +1,17 @@
+defaults:
+  - profile: my_profile
+  - model: fully_sign_equivariant
+  - trainer: default
+  - dataset: qm7
+  - trainer/scheduler: step
+  - _self_
+
+# you can override the default model and trainer here: (because _self_ comes last)
+
+# dataset:
+#   dataset_path: ${profile.dataset_path_prefix}/qm7/
+#   dataprep:
+#     xyz_path: ${dataset.dataset_path}/qm7.xyz
+
+# trainer:
+#   trainer_type: ddp

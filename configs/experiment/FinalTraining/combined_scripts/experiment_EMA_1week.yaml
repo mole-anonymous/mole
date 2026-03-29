@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+- _self_
+trainer:
+  ema: true
+  wandb:
+    wandb_run_name_prefix: EMA
+    project_name: FinalTraining
+    wandb_run_name: ${trainer.wandb.wandb_run_name_prefix}_1week
+  scheduler:
+    params:
+      step_size: 6
+  num_epochs: 100

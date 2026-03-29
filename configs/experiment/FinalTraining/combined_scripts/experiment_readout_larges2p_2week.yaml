@@ -1,0 +1,23 @@
+# @package _global_
+defaults:
+- _self_
+trainer:
+  wandb:
+    wandb_run_name_prefix: readout_larges2p
+    project_name: FinalTraining
+    wandb_run_name: ${trainer.wandb.wandb_run_name_prefix}_2week
+  scheduler:
+    params:
+      step_size: 12
+  num_epochs: 200
+model:
+  t1_readout_cfg:
+    single_to_pair_feature_module_cfg:
+      irreps_hidden: 32x0e + 32x1o + 32x2e
+  t2_readout_cfg:
+    single_to_pair_feature_module_cfg:
+      irreps_hidden: 32x0e + 32x0o + 32x1e + 32x1o + 32x2e + 32x2o
+    pair_to_quadruple_feature_module_cfg:
+      irreps_hidden: 8x0e + 4x1e + 2x2e
+      n_mlp_neurons: 8
+      n_residual_blocks: 1

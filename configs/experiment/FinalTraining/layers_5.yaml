@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  wandb:
+    wandb_run_name_prefix: "layers_5"
+
+model:
+  n_layers: 5

@@ -1,0 +1,33 @@
+exp_id: qm7
+
+hydra:
+  run:
+    dir: ./outputs/${exp_id}
+  output_subdir: hydra
+
+defaults:
+  - profile: my_profile_qm7
+  - model: default
+  - trainer: default
+  - dataset: qm7
+  - _self_
+
+# you can override the default model and trainer here: (because _self_ comes last)
+
+trainer:
+   trainer_type: ddp
+   save_steps: 1
+   resume_training: True
+   resume_dir: ./outputs/${exp_id}
+
+scheduler:
+  type: ReduceLROnPlateau
+  monitor: val_model_energy_error
+  params:
+    mode: min
+    factor: 0.5
+    patience: 5
+
+dataset:
+  mo_type: "localized_original"
+  dataset_path: ${profile.dataset_path_prefix}

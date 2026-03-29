@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+- _self_
+trainer:
+  wandb:
+    wandb_run_name_prefix: features_128
+    project_name: FinalTraining
+    wandb_run_name: ${trainer.wandb.wandb_run_name_prefix}_4week
+  scheduler:
+    params:
+      step_size: 24
+  num_epochs: 400
+model:
+  irreps_hidden: 128x0e + 128x1o + 128x2e

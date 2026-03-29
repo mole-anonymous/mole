@@ -1,0 +1,49 @@
+# @package _global_
+defaults:
+  - override /model: fully_sign_equivariant
+  - override /trainer/scheduler: exponential
+  - _self_
+
+model:
+  n_layers: 3
+  irreps_hidden: 64x0e + 64x1o + 64x2e
+  transformer_block_cfg:
+    norm_cfg:
+      _target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm #egsmole.module.layer_normalization.FeaturewiseMONorm
+      _partial_: true
+      # eps: 1.0
+      train_eps: true
+    gnn_cfg:
+      _target_: egsmole.mace_layer.mace_layers.MACE_layer
+      _partial_: true
+      correlation: 3
+      odd_mace: true
+  
+  projection_cfg:
+    norm_cfg: null
+
+  t2_readout_cfg:
+    pair_to_quadruple_feature_module_cfg:
+      train_normalization_epsilon: true
+      use_chunk: True
+
+trainer:
+  t1_loss_factor: 1.0
+  loss_type: integral_weighted
+  integral_weight_mode: "additive"
+  integral_weight: 15.0
+  contraction: "sum"
+  scheduler:
+    type: "ExponentialLR"  # Scheduler type
+    params:  # Parameters for the selected scheduler
+      gamma: 0.965  # Decay factor for ExponentialLR
+  ema.enable: true
+  swa.enable: true
+
+  wandb:
+    wandb_mode: online
+    project_name: "MD17"
+    wandb_run_name: "FSE_optim"
+
+  num_epochs: 60
+  max_time: 167

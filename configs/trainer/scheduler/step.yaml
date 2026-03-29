@@ -1,0 +1,4 @@
+type: "StepLR"  # Scheduler type
+params:  # Parameters for StepLR
+  step_size: 150  # Period of learning rate decay
+  gamma: 0.5  # Multiplicative factor of learning rate decay

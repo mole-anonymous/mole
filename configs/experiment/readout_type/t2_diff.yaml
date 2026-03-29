@@ -1,0 +1,3 @@
+# @package _global_
+trainer:
+  readout_type: t2_diff

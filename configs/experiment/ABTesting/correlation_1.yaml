@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+model:
+  transformer_block_cfg:
+    gnn_cfg:
+      correlation: 1
+
+
+trainer:
+  wandb:
+    wandb_mode: online
+    project_name: "ABTesting"
+    wandb_run_name: "correlation_1"

@@ -1,0 +1,22 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+model:
+  transformer_block_cfg:
+    norm_cfg:
+      _target_: egsmole.module.layer_normalization.FeaturewiseMONorm
+      _partial_: true
+
+  projection_cfg:
+    norm_cfg:
+      _target_: egsmole.module.layer_normalization.FeaturewiseMONorm
+      _partial_: true
+
+trainer:
+  wandb:
+    wandb_mode: online
+    project_name: "ABTesting"
+    wandb_run_name: "featurewise_mo_norm"

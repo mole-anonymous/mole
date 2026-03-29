@@ -1,0 +1,7 @@
+# @package _global_
+trainer:
+  # base_lr: 1e-2  # Base learning rate
+  scheduler:
+    params:  # Parameters for StepLR
+      # step_size: 10  # Period of learning rate decay
+      gamma: 0.5  # Multiplicative factor of learning rate decay

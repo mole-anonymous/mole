@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  wandb:
+    wandb_run_name_prefix: "readout_2mlp"
+
+model:
+  t2_readout_cfg:
+    pair_to_quadruple_feature_module_cfg:
+      irreps_hidden: 8x0e + 4x1e + 2x2e  #+ 4x1o # 8x0e + 4x1o + 2x2e, this irreps currently seems to be ignored, always uses the irreps from SingletoPairFeatureModule
+      n_mlp_neurons: 8
+      n_residual_blocks: 2

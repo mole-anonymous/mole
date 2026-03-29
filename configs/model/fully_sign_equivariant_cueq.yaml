@@ -1,0 +1,85 @@
+_target_: egsmole.model.egsmole.Egsmole
+_partial_: true
+basis_set: def2svp  # Anchor for the basis_set
+irreps_hidden: 64x0e + 64x1o + 64x2e
+irreps_edge_attr: 1x0e + 1x1o + 1x2e
+n_layers: 4
+up_to_element: 'S'
+max_radius: 4.0
+
+embedding_cfg:
+  _target_: egsmole.module.embedding.IdentityCueq
+  _partial_: true
+  norm_cfg: null
+    # _target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm #egsmole.module.layer_normalization.SeparableMOLayerNorm
+    # _partial_: true
+
+
+transformer_block_cfg:
+  _partial_: true
+  _target_: egsmole.module.transformer.SizeExtensiveEquivariantTransformerBlock
+  skip_connection: true
+  avg_num_neighbors: 5
+  norm_cfg:
+    _target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm #egsmole.module.layer_normalization.TotalMOFeatureNorm
+    _partial_: true
+    train_eps: true
+    eps_granularity: 'channel_wise'
+    eps: 1
+  radial_embedding_cfg:
+    _target_: egsmole.module.rbf.RadialEmbeddingBlock
+    _partial_: true
+    radial_type: 'bessel'
+    num_bessel: 10
+    num_polynomial_cutoff: 5
+  gnn_cfg:
+    _target_: egsmole.mace_layer_cueq.mace_layers.MACE_layer # egsmole.mace_layer.mace_layers.MACE_layer
+    _partial_: true
+    correlation: 3
+    odd_mace: true
+
+  attention_cfg:
+    _target_: egsmole.module.attention.SignEquivariantDotProductAttentionCueq
+    _partial_: true
+    irreps_latent: 32x0e + 32x1o + 32x2e
+    n_heads: 4 
+    normalize_values: true
+
+
+projection_cfg:
+  _target_: egsmole.module.embedding.IdentityCueq
+  _partial_: true
+  norm_cfg: null
+
+t1_readout_cfg:
+  _target_: egsmole.module.readout.GeneralT1Readout
+  _partial_: true
+  single_to_pair_feature_module_cfg:
+    _target_: egsmole.module.readout.MLPSingleToPairFeaturesModuleCueq
+    _partial_: true
+    irreps_hidden: 16x0e + 16x1o + 16x2e
+    n_mlp_neurons: 16
+    train_normalization_epsilon: true
+
+
+t2_readout_cfg:
+  _target_: egsmole.module.readout.GeneralT2Readout
+  _partial_: true
+  single_to_pair_feature_module_cfg:
+    _target_: egsmole.module.readout.SingleToPairFeaturesModule
+    _partial_: true
+    share_weights: false
+    use_elementwise: true
+    irreps_hidden: 16x0e + 16x0o + 16x1e + 16x1o + 16x2e + 16x2o
+  pair_to_quadruple_feature_module_cfg:
+    _target_: egsmole.module.readout.MLPPairToQuadrupleFeaturesModule
+    _partial_: true
+    irreps_hidden: 8x0e + 4x1e + 2x2e  #+ 4x1o # 8x0e + 4x1o + 2x2e, this irreps currently seems to be ignored, always uses the irreps from SingletoPairFeatureModule
+    n_mlp_neurons: 8
+    n_residual_blocks: 1
+    use_chunk: true
+    chunk_size: 1
+    chunk_type: oc
+    train_normalization_epsilon: true
+    use_fused_invariant: true
+    fused_learnable_mul_weights: true

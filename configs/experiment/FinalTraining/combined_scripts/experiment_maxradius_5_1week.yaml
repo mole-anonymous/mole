@@ -1,0 +1,14 @@
+# @package _global_
+defaults:
+- _self_
+trainer:
+  wandb:
+    wandb_run_name_prefix: maxradius_5
+    project_name: FinalTraining
+    wandb_run_name: ${trainer.wandb.wandb_run_name_prefix}_1week
+  scheduler:
+    params:
+      step_size: 6
+  num_epochs: 100
+model:
+  max_radius: 5.0

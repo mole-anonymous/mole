@@ -1,0 +1,36 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+
+trainer:
+  wandb:
+    wandb_mode: online
+    project_name: "ABTesting"
+    wandb_run_name: "baseline"
+
+
+model:
+  t2_readout_cfg:
+    _target_: egsmole.module.readout.GeneralT2Readout
+    _partial_: true
+    max_n_oc: null
+    is_padding: false
+    single_to_pair_feature_module_cfg:
+      _target_: egsmole.module.readout.SingleToPairFeaturesModule
+      _partial_: true
+      share_weights: false
+      use_elementwise: false
+      irreps_hidden: 16x0e + 16x1o + 16x2e
+    pair_to_quadruple_feature_module_cfg:
+      _target_: egsmole.module.readout.DotProductPairToQuadrupleFeaturesModule
+      _partial_: true
+      irreps_hidden: 8x0e + 4x1o + 2x2e  #+ 4x1o # 8x0e + 4x1o + 2x2e, this irreps currently seems to be ignored, always uses the irreps from SingletoPairFeatureModule
+      # n_mlp_neurons: 4
+      # n_residual_blocks: 1
+      use_chunk: false
+      chunk_size: 1
+      chunk_type: oc
+

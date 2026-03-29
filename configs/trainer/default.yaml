@@ -1,0 +1,84 @@
+trainer_type: single
+readout_type: t2_diff
+num_epochs: 10000  # Number of training epochs
+max_time: null # Optional, if you want to limit training time (e.g., 4, to specify 4 hours)
+seed: 47
+# mols: ['BrBr', 'FH']
+stratified: false
+split_ratios: [0.8, 0.2]
+batch_size: 1  # Batch size # so far breaks for different sized molecules unless set to 1
+shuffle: True  # Whether to shuffle the training dataset
+base_lr: 1e-2  # Base learning rate
+weight_decay: 0  # 1e-4 # Weight decay for regularization 
+optimizer: "Adam"  # Optimizer name ("Adam", "SGD", etc.)
+loss_function: "mse_loss"  # Loss function from torch.nn.functional ("mse_loss", "cross_entropy", etc.)
+loss_type: default #"default" or "integral_weighted" or "weighted" # Loss type for the egsmole.egsmole.model
+loss_contraction: "sum" # "sum" or "mean"
+integral_weight_mode: "additive" # "additive" or "tradeoff"
+integral_weight: 1.0 # For tradeoff mode: Between 0 and 1. How much we proportionally overweight amplitudes with high integrals; For additive mode: How much weight to add to high integrals. Ignored if loss_type is not integral_weighted
+t1_loss_factor: 1.0  # Scale factor for t1 loss
+precision: 32  # numerical precision for Lightning (32 or 64)
+save_steps: 100  # Save egsmole.egsmole.model checkpoint every X steps # deprecated
+wandb:
+  project_name: 'MD17'  # Project name for Weights & Biases logging
+  wandb_mode: online
+  log_images: True
+  log_parameters: False
+  log_gradients: False
+  wandb_run_name: null
+num_workers: 8  # Number of workers for DataLoader
+pin_memory: True  # Use pinned memory for faster GPU transfer
+prefetch_factor: 2 
+process_data_on_device: False
+persistent_workers: True
+profiling:
+  enable: false                        # Enable/disable profiling
+  target: ["full_train"]       # List: "train", "validate", "infer", 'full_train'
+  with_stack: True
+  export_trace: true
+  export_memory: true
+  export_table: true
+  wait: 0
+  warmup: 0
+  active: 5
+  repeat: 1
+  sort_by: "cuda_memory_usage"        # Other options: "self_cpu_time_total", etc.
+  row_limit: 1000
+overfit:
+  overfit_mode: false     # or false
+grad_norm_window: 16
+grad_norm_clipping_factor: 10
+# resume_dir: 
+
+# -------------------------------------------------
+# Stochastic Weight Averaging (SWA) configuration
+# -------------------------------------------------
+swa:
+  enable: false            # Master switch to turn SWA on/off
+  swa_lrs: 0.001           # Single float or list per param-group
+  swa_epoch_start: 0.75    # Can be int (epoch) or float (fraction)
+  annealing_epochs: 1      # Number of epochs for annealing
+  annealing_strategy: linear  # 'cos' or 'linear'
+
+# -------------------------------------------------
+# Exponential Moving Average (EMA) configuration
+# -------------------------------------------------
+ema:
+  enable: false                 # Master switch to turn EMA on/off
+  decay: 0.99                   # EMA decay factor (0 < decay < 1)
+  every_n_steps: 1              # Update EMA every N optimization steps
+  cpu_offload: false            # Store EMA weights on CPU to save GPU memory
+  validate_original_weights: false  # If true, validate with non-EMA weights
+
+# -------------------------------------------------
+# LBFGS polishing configuration
+# -------------------------------------------------
+lbfgs:
+  enable: false          # Master switch to run an LBFGS polish phase after training
+  ckpt_path: null        # Path to checkpoint to polish; null ⇒ use best checkpoint from training
+  num_epochs: 3          # Number of full-batch LBFGS epochs
+  lr: 1.0                # Initial learning rate before line-search scaling
+  history_size: 200      # Past (s,y) pairs retained by LBFGS
+  max_iter: 20           # Wolfe line-search evaluations per LBFGS step
+  use_ema: true          # Update EMA weights during LBFGS (if EMA callback present)
+  verbose: true         # Show tqdm progress bars during LBFGS

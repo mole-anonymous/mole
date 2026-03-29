@@ -1,0 +1,6 @@
+defaults:
+  - default
+  - _self_
+
+dataset_path: ${profile.dataset_path_prefix}/qm7_300_random/
+

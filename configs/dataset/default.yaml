@@ -1,0 +1,22 @@
+_target_: egsmole.dataset.MODataset.MODataset
+basis_set: ${model.basis_set}
+data_type: ccsd
+max_radius: ${model.max_radius}
+max_n_neighbors: 32
+dtype: float32
+compute_localized: true
+compute_orthogonal: true
+compute_integral: true
+use_frozen_cores: true
+target_normalization: "std"
+mo_type: "localized_orthogonal"  # "localized_original" # mo_type='canonical_original', 'canonical_orthogonal', 'localized_original', 'localized_orthogonal'
+dataprep:
+  _target_: egsmole.dataset.MODataprep.MODataprep
+  dataset_path: ${dataset.dataset_path}
+  xyz_path: null
+  basis_set: ${model.basis_set}
+  data_type: ccsd
+  dtype: float32
+  compute_localized: true
+  compute_orthogonal: true
+  compute_integral: true

@@ -1,0 +1,16 @@
+# @package _global_
+defaults:
+- _self_
+trainer:
+  loss_type: integral_weighted
+  integral_weight_mode: additive
+  integral_weight: 15.0
+  contraction: sum
+  wandb:
+    wandb_run_name_prefix: integral_weighted_15
+    project_name: FinalTraining
+    wandb_run_name: ${trainer.wandb.wandb_run_name_prefix}_4week
+  scheduler:
+    params:
+      step_size: 24
+  num_epochs: 400

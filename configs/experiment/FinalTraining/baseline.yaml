@@ -1,0 +1,7 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  wandb:
+    wandb_run_name_prefix: "baseline"

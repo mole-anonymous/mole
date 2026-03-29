@@ -1,0 +1,45 @@
+defaults:
+  - default
+  - _self_
+
+irreps_hidden: 32x0e + 32x1o + 32x2e
+
+transformer_block_cfg:
+  norm_cfg:
+    _target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm
+    _partial_: true
+
+projection_cfg:
+  norm_cfg:
+    _target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm
+    _partial_: true
+
+t1_readout_cfg:
+  _target_: egsmole.module.readout.GeneralT1Readout
+  _partial_: true
+  single_to_pair_feature_module_cfg:
+    _target_: egsmole.module.readout.MLPSingleToPairFeaturesModule
+    _partial_: true
+    irreps_hidden: 4x0e + 4x1o + 4x2e
+
+
+t2_readout_cfg:
+  _target_: egsmole.module.readout.GeneralT2Readout
+  _partial_: true
+  single_to_pair_feature_module_cfg:
+    _target_: egsmole.module.readout.SingleToPairFeaturesModule
+    _partial_: true
+    share_weights: false
+    use_elementwise: true
+    irreps_hidden: 8x0e + 8x0o + 8x1e + 8x1o + 8x2e + 8x2o
+  pair_to_quadruple_feature_module_cfg:
+    _target_: egsmole.module.readout.MLPPairToQuadrupleFeaturesModule
+    _partial_: true
+    irreps_hidden: 4x0e + 2x1e + 1x2e  #+ 4x1o # 8x0e + 4x1o + 2x2e, this irreps currently seems to be ignored, always uses the irreps from SingletoPairFeatureModule
+    n_mlp_neurons: 4
+    n_residual_blocks: 1
+    use_chunk: true
+    chunk_size: 1
+    chunk_type: oc
+    use_fused_invariant: false
+    fused_learnable_mul_weights: false

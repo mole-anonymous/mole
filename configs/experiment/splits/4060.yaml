@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  split_ratios: [0.4, 0.6]
+  scheduler:
+    params:
+      step_size: 60
+  wandb:
+    project_name: "MD17"
+    wandb_run_name: "4060_split"

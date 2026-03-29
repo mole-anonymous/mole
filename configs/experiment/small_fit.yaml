@@ -1,0 +1,6 @@
+# @package _global_
+dataset:
+  dataset_path: ${profile.dataset_path_prefix}/md17/ethanol_small/
+  dataset_inpath: ${profile.dataset_inpath_prefix}/md17/ethanol_small/
+
+n_process_chunk_size: 100

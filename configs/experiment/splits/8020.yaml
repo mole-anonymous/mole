@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  split_ratios: [0.8, 0.2]
+  scheduler:
+    params:
+      step_size: 30
+  wandb:
+    project_name: "MD17"
+    wandb_run_name: "8020_split"

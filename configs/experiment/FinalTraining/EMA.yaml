@@ -1,0 +1,8 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  ema.enable: True
+  wandb:
+    wandb_run_name_prefix: "EMA"

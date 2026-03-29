@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+
+model:
+  t2_readout_cfg:
+    pair_to_quadruple_feature_module_cfg:
+      use_integrals: true
+
+trainer:
+  wandb:
+    wandb_mode: online
+    project_name: "ABTesting"
+    wandb_run_name: "use_integrals"

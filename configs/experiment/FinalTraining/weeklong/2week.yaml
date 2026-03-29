@@ -1,0 +1,12 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  scheduler:
+    params:
+      step_size: 12
+  num_epochs: 200
+  wandb:
+    project_name: "FinalTraining"
+    wandb_run_name: ${trainer.wandb.wandb_run_name_prefix}_2week

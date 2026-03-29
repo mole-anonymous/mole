@@ -1,0 +1,73 @@
+
+# @package _global_
+defaults:
+  - override /model: fully_sign_equivariant_cueq
+  - override /dataset: qm7_100_random
+  - override /trainer/scheduler: step
+  - _self_
+
+model:
+  n_layers: 3
+  irreps_hidden: 64x0e + 64x1o + 64x2e
+  embedding_cfg: 
+    norm_cfg: null
+
+
+  transformer_block_cfg:
+    attention_cfg:
+      normalize_values: true
+      normalize_post_attention: true
+
+    norm_cfg:
+      _target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm #egsmole.module.layer_normalization.FeaturewiseMONorm
+      _partial_: true
+      train_eps: true
+      eps_granularity: channel_wise
+    gnn_cfg:
+      _target_: egsmole.mace_layer_cueq.mace_layers.MACE_layer
+      _partial_: true
+      correlation: 3
+      odd_mace: true
+  
+  projection_cfg:
+    norm_cfg: null
+      #_target_: egsmole.module.layer_normalization.SeparableEquivariantLayerNorm
+      #_partial_: true
+      #eps: 1.0
+      #train_eps: true
+
+  t2_readout_cfg:
+    #single_to_pair_feature_module_cfg:
+    #  irreps_hidden: 24x0e + 24x0o + 24x1e + 24x1o + 24x2e + 24x2o
+    pair_to_quadruple_feature_module_cfg:
+      use_chunk: true
+      # normalization_epsilon: 1.0
+      train_normalization_epsilon: true
+      #irreps_hidden: 8x0e + 4x1e + 2x2e
+      #n_mlp_neurons: 8
+      #n_residual_blocks: 2
+
+
+trainer:
+  #base_lr: 5e-4
+  t1_loss_factor: 1.0
+  resume_training: False
+  checkpoint_dir: 'outputs/2025-06-14/00-59-48'
+  save_steps: 1
+  readout_type: t2_diff
+  loss_function: "mse_loss"
+  loss_type: integral_weighted
+  loss_contraction: "sum"
+  integral_weight_mode: "additive"
+  integral_weight: 50
+  wandb:
+    wandb_mode: online
+    project_name: "experimental"
+    wandb_run_name: "full sign eq odd mace 3 additive 50 64 features"
+  scheduler:
+    params:
+      step_size: 150  # Period of learning rate decay
+      gamma: 0.5  # Multiplicative factor of learning rate decay
+  
+
+n_process_chunk_size: 100

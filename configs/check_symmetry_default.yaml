@@ -1,0 +1,6 @@
+defaults:
+  - profile: my_profile
+  - model: fully_sign_equivariant_cueq # fully_sign_equivariant
+  - trainer: default
+  - dataset: default
+  - _self_

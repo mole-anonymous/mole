@@ -1,0 +1,17 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  num_epochs: 1000  # Number of training epochs
+  seed: 42
+  split_ratios: [0.014, 0.1]
+  scheduler:
+    params:
+      step_size: 60
+  wandb:
+    project_name: "QM7"
+    wandb_run_name: "train_on100_1"
+
+model:
+  irreps_hidden: 128x0e + 128x1o + 128x2e

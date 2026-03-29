@@ -1,0 +1,19 @@
+defaults:
+  - default
+  - _self_
+
+readout_cfg:
+  _target_: egsmole.module.readout.GeneralReadout
+  _partial_: true
+  single_to_pair_feature_module_cfg:
+    _target_: egsmole.module.readout.SingleToPairFeaturesModule
+    _partial_: true
+    share_weights: false
+    irreps_hidden: 16x0e + 2x1o # 8x0e + 4x1o + 2x2e
+  pair_to_quadruple_feature_module_cfg:
+    _target_: egsmole.module.readout.TensorProductPairToQuadrupleFeaturesModule
+    _partial_: true
+    irreps_hidden: 16x0e + 2x1o # 8x0e + 4x1o + 2x2e, this irreps currently seems to be ignored, always uses the irreps from SingletoPairFeatureModule
+    use_chunk: true
+    chunk_size: 1
+    chunk_type: oc

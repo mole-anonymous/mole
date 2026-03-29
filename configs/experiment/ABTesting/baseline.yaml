@@ -1,0 +1,24 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+model:
+  irreps_hidden: 32x0e + 32x1o + 32x2e
+  transformer_block_cfg:
+    norm_cfg:
+      _target_: egsmole.module.layer_normalization.TotalMOFeatureNorm
+      _partial_: true
+  
+  projection_cfg:
+    norm_cfg:
+      _target_: egsmole.module.layer_normalization.TotalMOFeatureNorm
+      _partial_: true
+
+
+trainer:
+  wandb:
+    wandb_mode: online
+    project_name: "ABTesting"
+    wandb_run_name: "baseline"

@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+trainer:
+  wandb:
+    project_name: "ABTesting"
+    wandb_run_name: "3_layers"
+
+model:
+  n_layers: 3

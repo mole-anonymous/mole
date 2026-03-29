@@ -1,0 +1,10 @@
+# @package _global_
+defaults:
+  - _self_
+
+trainer:
+  wandb:
+    wandb_run_name_prefix: "canonical_orthogonal"
+
+dataset:
+  mo_type: "canonical_orthogonal"

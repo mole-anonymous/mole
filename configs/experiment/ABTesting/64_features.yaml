@@ -1,0 +1,13 @@
+# @package _global_
+defaults:
+  - override /model: default
+  - override /trainer: default
+  - _self_
+
+trainer:
+  wandb:
+    project_name: "ABTesting"
+    wandb_run_name: "64_features"
+
+model:
+  irreps_hidden: 64x0e + 64x1o + 64x2e
